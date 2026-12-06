@@ -126,8 +126,8 @@ in [Lineage](#lineage).
 | `~/.claude/context/*.md` | On demand, per topic | [Claude User Context Pattern](#slot-2--reference-context) |
 | Private SOP library (path in plugin config) | On demand, per procedure | [Claude SOPs](#slot-4--procedures) |
 | Skill / plugin library | On demand, via substrate lookup — **not installed** | [Slot 5](#slot-5--capability) |
-| Repo-level `CLAUDE.md` + `context/` | Per repo | [Claude Rudder](#maintenance-tooling) |
-| Any of the above, audited for drift | — | [User CLAUDE.md Plugin](#user-claudemd-plugin) |
+| Repo-level `CLAUDE.md` + `context/` | Per repo | [Claude Rudder](#claude-rudder) (now in Context-Mgmt) |
+| Any of the above, audited for drift | — | [User CLAUDE.md Plugin](#user-claudemd-plugin) (now in Context-Mgmt) |
 
 The two rows marked *every session, every directory* are the entire budget under
 discussion. Everything else in this table used to be in those rows.
@@ -290,7 +290,7 @@ no per-project state to maintain.
 The patterns above describe a target state. These perform and audit it.
 
 #### User CLAUDE.md Plugin
-[![View Repo](https://img.shields.io/badge/View%20Repo-blue?style=flat-square&logo=github)](https://github.com/danielrosehill/User-Claude-MD-Plugin)
+[![View Repo](https://img.shields.io/badge/View%20Repo-blue?style=flat-square&logo=github)](https://github.com/danielrosehill/Context-Mgmt)
 ![Current](https://img.shields.io/badge/Current-brightgreen?style=flat-square)
 
 > Sits between the two slot-1/2 patterns in the [lineage](#lineage): built
@@ -302,13 +302,19 @@ entrypoint and push each section to the right file under `~/.claude/context/`),
 `user-claude-health` (audit entrypoint size, pointer-table drift, context-file
 inventory, duplication, MEMORY.md size), `list-user-context`, and
 `edit-user-context` (targeted edit that keeps the pointer table in sync).
+Since 2026-12-06 these commands ship in [Context-Mgmt](https://github.com/danielrosehill/Context-Mgmt)
+(plugin `context-mgmt`); the separate `user-context-file` plugin is retired.
 
 The health audit is the part that matters over time. The split is easy to perform
 once and easy to let rot — pointer tables drift out of sync with the files they
 point at, and a stale pointer is worse than no pointer.
 
 #### Claude Rudder
-[![View Repo](https://img.shields.io/badge/View%20Repo-blue?style=flat-square&logo=github)](https://github.com/danielrosehill/Claude-Rudder)
+[![View Repo](https://img.shields.io/badge/View%20Repo-blue?style=flat-square&logo=github)](https://github.com/danielrosehill/Context-Mgmt)
+
+> Retired 2026-12-06. Its repo-level context commands now ship in
+> [Context-Mgmt](https://github.com/danielrosehill/Context-Mgmt) (plugin `context-mgmt`);
+> the rest of rudder went to [Flow-Control](https://github.com/danielrosehill/Flow-Control).
 
 The same operations one level down, at repo level: `chunk-claude` for a project's
 `CLAUDE.md` and `context/` store, plus `context-health-check` and

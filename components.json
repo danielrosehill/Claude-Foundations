@@ -84,7 +84,8 @@
     },
     {
       "name": "User-Claude-MD-Plugin",
-      "url": "https://github.com/danielrosehill/User-Claude-MD-Plugin",
+      "url": "https://github.com/danielrosehill/Context-Mgmt",
+      "merged_into": "Context-Mgmt (plugin context-mgmt), 2026-12-06; was github.com/danielrosehill/User-Claude-MD-Plugin (plugin user-context-file)",
       "slot": 2,
       "role": "tooling",
       "visibility": "public",
@@ -155,7 +156,8 @@
     },
     {
       "name": "Claude-Rudder",
-      "url": "https://github.com/danielrosehill/Claude-Rudder",
+      "url": "https://github.com/danielrosehill/Context-Mgmt",
+      "merged_into": "Context-Mgmt (plugin context-mgmt) holds chunk-claude, context-health-check and should-i-start-fresh; the rest of rudder went to flow-control on 2026-12-06. Was github.com/danielrosehill/Claude-Rudder",
       "slot": 1,
       "role": "tooling",
       "scope_note": "Listed for its chunk-claude / context-health-check half only. Its MCP and feedback primitives are out of scope for this index.",
